@@ -23,48 +23,41 @@
 
         .container {
             text-align: center;
-            padding: 2rem;
-            max-width: 900px;
+            padding: 1rem;
             width: 100%;
         }
 
         h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .subtitle {
-            font-size: 1.5rem;
-            margin-bottom: 3rem;
+            font-size: 1rem;
+            margin-bottom: 2rem;
             opacity: 0.9;
         }
 
         .countdown {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .time-unit {
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
             border-radius: 15px;
-            padding: 2rem 1.5rem;
-            min-width: 150px;
+            padding: 1.5rem 1rem;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: transform 0.3s ease;
-        }
-
-        .time-unit:hover {
-            transform: translateY(-5px);
         }
 
         .time-value {
-            font-size: 4rem;
+            font-size: 2.5rem;
             font-weight: bold;
             display: block;
             line-height: 1;
@@ -72,42 +65,44 @@
         }
 
         .time-label {
-            font-size: 1rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             opacity: 0.8;
         }
 
-        .message {
-            font-size: 1.2rem;
-            margin-top: 2rem;
-            padding: 1rem;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
+        @media (min-width: 768px) {
+            .container {
+                padding: 2rem;
+            }
 
-        @media (max-width: 768px) {
             h1 {
-                font-size: 2rem;
+                font-size: 3rem;
+                margin-bottom: 1rem;
             }
 
             .subtitle {
-                font-size: 1.2rem;
-            }
-
-            .time-unit {
-                min-width: 120px;
-                padding: 1.5rem 1rem;
-            }
-
-            .time-value {
-                font-size: 3rem;
+                font-size: 1.5rem;
+                margin-bottom: 3rem;
             }
 
             .countdown {
-                gap: 1rem;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+                max-width: 900px;
+            }
+
+            .time-unit {
+                padding: 2rem 1.5rem;
+            }
+
+            .time-value {
+                font-size: 4rem;
+            }
+
+            .time-label {
+                font-size: 1rem;
+                letter-spacing: 2px;
             }
         }
     </style>
@@ -115,7 +110,7 @@
 <body>
     <div class="container">
         <h1>Save the Date</h1>
-        <p class="subtitle">Countdown to March 3, 2026</p>
+        <p class="subtitle">March 3, 2026</p>
 
         <div class="countdown">
             <div class="time-unit">
@@ -135,8 +130,6 @@
                 <span class="time-label">Seconds</span>
             </div>
         </div>
-
-        <div class="message" id="message"></div>
     </div>
 
     <script>
@@ -159,21 +152,9 @@
             document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
             document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
 
-            // Update message
-            const messageElement = document.getElementById('message');
+            // Stop countdown when target date is reached
             if (distance < 0) {
-                messageElement.textContent = 'The day has arrived!';
                 clearInterval(countdownInterval);
-            } else if (days === 0) {
-                messageElement.textContent = 'Today is the day!';
-            } else if (days === 1) {
-                messageElement.textContent = 'Just 1 day to go!';
-            } else if (days <= 7) {
-                messageElement.textContent = `Less than a week to go!`;
-            } else if (days <= 30) {
-                messageElement.textContent = `Just ${days} days remaining!`;
-            } else {
-                messageElement.textContent = `${days} days until the special day!`;
             }
         }
 
